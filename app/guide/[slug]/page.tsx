@@ -48,8 +48,23 @@ export default async function GuidePage({
   const accent = categoryAccents[guide.category] || "#e8983e";
   const feedbackMailto = `mailto:feedback@qieizeidijing.com?subject=${encodeURIComponent("攻略反馈：" + guide.title)}&body=${encodeURIComponent("请在此描述你的问题或建议：\n\n（攻略：" + guide.title + "）\n\n")}`;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.publishedAt,
+    author: { "@type": "Organization", name: "窃贼地精攻略站" },
+    publisher: { "@type": "Organization", name: "窃贼地精攻略站" },
+  };
+
   return (
-    <article>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <article>
       <header className="relative border-b border-[#2d2820] bg-gradient-to-b from-[#13110d] to-[#0f0d0a]">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,_var(--tw-color)_0%,_transparent_70%)] opacity-[0.04]" style={{ "--tw-color": accent } as React.CSSProperties} />
         <div className="max-w-3xl mx-auto px-6 pt-16 pb-12 relative">
@@ -173,5 +188,6 @@ export default async function GuidePage({
         </Link>
       </div>
     </article>
+    </>
   );
 }

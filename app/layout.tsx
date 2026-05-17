@@ -24,6 +24,7 @@ const navLinkClass =
   "text-[#8a8070] hover:text-[#e8983e] transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-[#c0392b] after:transition-all hover:after:w-full";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://qieizeidijing.com"),
   title: "窃贼地精攻略站 — 最全 Burglin' Gnomes 中文指南",
   description:
     "Burglin' Gnomes（窃贼地精）中文玩家专属攻略站。新手入门、道具刷新位置、敌人图鉴、联机教程、进阶技巧。",
