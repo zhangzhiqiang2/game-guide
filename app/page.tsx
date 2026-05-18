@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { guides, categories, categoryAccents, categoryIcons } from "./lib/guides";
+import { guides, categories, categoryAccents, categoryIcons } from "@/app/lib/guides";
 import CategoryBadge from "./components/CategoryBadge";
 
 export default function Home() {

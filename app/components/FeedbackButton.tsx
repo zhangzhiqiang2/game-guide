@@ -1,6 +1,6 @@
 export default function FeedbackButton() {
   const mailto =
-    "mailto:feedback@qieizeidijing.com?subject=%E6%94%BB%E7%95%A5%E5%8F%8D%E9%A6%88&body=%E8%AF%B7%E5%9C%A8%E6%AD%A4%E6%8F%8F%E8%BF%B0%E4%BD%A0%E7%9A%84%E9%97%AE%E9%A2%98%E6%88%96%E5%BB%BA%E8%AE%AE%EF%BC%9A%0A%0A";
+    "mailto:857919595@qq.com?subject=%E6%94%BB%E7%95%A5%E5%8F%8D%E9%A6%88&body=%E8%AF%B7%E5%9C%A8%E6%AD%A4%E6%8F%8F%E8%BF%B0%E4%BD%A0%E7%9A%84%E9%97%AE%E9%A2%98%E6%88%96%E5%BB%BA%E8%AE%AE%EF%BC%9A%0A%0A";
 
   return (
     <a

@@ -46,7 +46,7 @@ export default async function GuidePage({
     (g) => g.slug !== guide.slug
   );
   const accent = categoryAccents[guide.category] || "#e8983e";
-  const feedbackMailto = `mailto:feedback@qieizeidijing.com?subject=${encodeURIComponent("攻略反馈：" + guide.title)}&body=${encodeURIComponent("请在此描述你的问题或建议：\n\n（攻略：" + guide.title + "）\n\n")}`;
+  const feedbackMailto = `mailto:857919595@qq.com?subject=${encodeURIComponent("攻略反馈：" + guide.title)}&body=${encodeURIComponent("请在此描述你的问题或建议：\n\n（攻略：" + guide.title + "）\n\n")}`;
 
   const jsonLd = {
     "@context": "https://schema.org",

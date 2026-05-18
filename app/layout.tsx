@@ -41,6 +41,10 @@ export const metadata: Metadata = {
     title: "窃贼地精攻略站 — Burglin' Gnomes 中文指南",
     description: "最全的窃贼地精中文攻略，从入门到精通。",
     type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  verification: {
+    google: 'XT7gg0POf27PwKvFGreeQAA9UW782DnN-mZV4vl-aek',
   },
 };
 

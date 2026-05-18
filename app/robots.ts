@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://www.qieizeidijing.com/sitemap.xml",
+    sitemap: "https://qieizeidijing.com/sitemap.xml",
   };
 }
