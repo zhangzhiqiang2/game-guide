@@ -1,0 +1,153 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+
+export default function ModPromotion() {
+  const [open, setOpen] = useState(false);
+
+  const onClose = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (open) {
+      document.addEventListener("keydown", onKey);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open, onClose]);
+
+  return (
+    <>
+      {/* 触发按钮 */}
+      <button
+        onClick={() => setOpen(true)}
+        className="group inline-flex items-center gap-2 border-2 border-[#e8983e]/40 bg-[#e8983e]/10 hover:bg-[#e8983e]/20 text-[#e8983e] px-7 py-3.5 rounded-xl transition-all duration-300 font-semibold hover:-translate-y-0.5"
+      >
+        🎮 游戏MOD
+        <span className="text-xs bg-[#e8983e]/20 px-2 py-0.5 rounded-full group-hover:bg-[#e8983e]/30 transition-colors">
+          免费领
+        </span>
+      </button>
+
+      {/* 弹窗 */}
+      {open && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          onClick={onClose}
+        >
+          {/* 遮罩 */}
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+
+          {/* 弹窗主体 */}
+          <div
+            className="relative z-10 w-full max-w-lg bg-[#1a1712] border border-[#3d3428] rounded-2xl shadow-2xl shadow-black/50 p-8 animate-fade-in-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* 关闭按钮 */}
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#3d3428] flex items-center justify-center text-[#8a8070] hover:text-[#f5f0e8] hover:border-[#e8983e]/40 transition-colors"
+            >
+              ✕
+            </button>
+
+            {/* 标题 */}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-3xl">🎮</span>
+              <div>
+                <h2 className="text-xl font-display text-[#f5f0e8]">
+                  地精窃贼 MOD 安装
+                </h2>
+                <p className="text-xs text-[#8a8070] mt-0.5">
+                  由玩家动力提供支持
+                </p>
+              </div>
+            </div>
+
+            {/* 福利卡片 */}
+            <div className="rounded-xl bg-gradient-to-br from-[#e8983e]/10 to-[#c0392b]/10 border border-[#e8983e]/20 p-5 mb-6">
+              <p className="text-sm text-[#8a8070] mb-1">🎁 专属福利</p>
+              <p className="text-lg font-semibold text-[#f5f0e8]">
+                3天MOD/加速器会员 + 2小时修改器会员
+              </p>
+              <p className="text-xs text-[#8a8070] mt-1">完全免费，无需付费</p>
+            </div>
+
+            {/* 领取步骤 */}
+            <div className="space-y-3 mb-6">
+              <h3 className="text-sm font-semibold text-[#f5f0e8]">
+                📋 领取步骤
+              </h3>
+              <div className="space-y-2 text-sm text-[#8a8070]">
+                <div className="flex gap-3">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-[#e8983e]/20 text-[#e8983e] flex items-center justify-center text-xs font-semibold">
+                    1
+                  </span>
+                  <span className="leading-6">
+                    前往玩家动力网站，点击右上角头像
+                  </span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-[#e8983e]/20 text-[#e8983e] flex items-center justify-center text-xs font-semibold">
+                    2
+                  </span>
+                  <span className="leading-6">
+                    选择「激活码/兑换口令」→「口令兑换」
+                  </span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-[#e8983e]/20 text-[#e8983e] flex items-center justify-center text-xs font-semibold">
+                    3
+                  </span>
+                  <span className="leading-6">
+                    输入口令{' '}
+                    <code className="bg-[#c0392b]/20 text-[#e8983e] px-2 py-0.5 rounded font-mono text-sm border border-[#c0392b]/30 select-all">
+                      地精
+                    </code>
+                    {' '}即可领取
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 按钮组 */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href="https://www.wanjiadongli.com/games/33839?tab=2&channelCode=5A9MY5P1QB5S"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 text-center bg-[#e8983e] hover:bg-[#f0a850] text-black font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:-translate-y-0.5"
+              >
+                前往安装MOD ↗
+              </a>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText("地精");
+                }}
+                className="flex-1 border-2 border-[#3d3428] hover:border-[#e8983e]/40 text-[#e8983e] px-6 py-3 rounded-xl transition-all duration-300 font-semibold text-sm"
+              >
+                📋 复制口令「地精」
+              </button>
+            </div>
+
+            <p className="mt-4 text-xs text-[#6b6457] text-center">
+              安装遇到问题？看看我们的{" "}
+              <Link
+                href="/guide/hanhua-jiaocheng"
+                className="text-[#e8983e] hover:underline"
+              >
+                MOD汉化教程
+              </Link>
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

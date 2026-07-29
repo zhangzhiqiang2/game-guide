@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Lilita_One, Nunito, Lora } from "next/font/google";
+import Script from "next/script";
 import Link from "next/link";
 import FeedbackButton from "./components/FeedbackButton";
 import "./globals.css";
@@ -59,6 +60,19 @@ export default function RootLayout({
       className={`${lilitaOne.variable} ${nunito.variable} ${lora.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0f0d0a] text-[#f5f0e8] grain-overlay">
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-YBWPKD6NV2"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-YBWPKD6NV2');
+          `}
+        </Script>
         {/* Ambient top glow */}
         <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#e8983e]/[0.03] blur-[120px] pointer-events-none z-0" />
 
@@ -88,7 +102,7 @@ export default function RootLayout({
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5d8a4e]/20 border border-[#5d8a4e]/40 text-[#5d8a4e] text-xs rounded-full hover:bg-[#5d8a4e]/30 transition-all"
               >
-                Steam Demo 免费下载
+                Steam 正版入手 ↗
                 <span className="text-[10px]">&#8599;</span>
               </a>
             </nav>

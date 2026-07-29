@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { guides, categories, categoryAccents, categoryIcons } from "@/app/lib/guides";
 import CategoryBadge from "./components/CategoryBadge";
+import ModPromotion from "./components/ModPromotion";
 
 export default function Home() {
   return (
@@ -69,6 +70,7 @@ export default function Home() {
                 &#8594;
               </span>
             </Link>
+            <ModPromotion />
           </div>
         </div>
 
@@ -152,10 +154,10 @@ export default function Home() {
           <div className="relative">
             <span className="text-4xl mb-4 block">🍄</span>
             <p className="text-3xl sm:text-4xl text-[#f5f0e8] tracking-tight font-display">
-              还没有游戏？Steam 免费下载 Demo
+              还没有游戏？Steam 已正式上线
             </p>
             <p className="mt-4 text-[#8a8070] max-w-md mx-auto leading-relaxed">
-              目前 Demo 版本完全免费，支持 1-6 人联机。
+              支持 1-6 人联机，不到 £10 即可入手。
               叫上朋友，今晚就开偷！
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
