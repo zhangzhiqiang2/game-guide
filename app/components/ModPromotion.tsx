@@ -119,7 +119,7 @@ export default function ModPromotion() {
             aria-modal="true"
             aria-labelledby="mod-promotion-title"
             aria-describedby="mod-promotion-description"
-            className="relative z-10 w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-hidden bg-[#1a1712] border border-[#3d3428] rounded-2xl shadow-2xl shadow-black/50 animate-fade-in-up flex flex-col"
+            className="promotion-dialog relative z-10 w-full max-w-lg overflow-hidden bg-[#1a1712] border border-[#3d3428] rounded-2xl shadow-2xl shadow-black/50 animate-fade-in-up flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 固定标题栏 */}
@@ -217,7 +217,7 @@ export default function ModPromotion() {
             </div>
 
             {/* 固定操作栏 */}
-            <div className="shrink-0 border-t border-[#2d2820] bg-[#16130f] p-4 sm:px-6">
+            <div className="relative z-20 shrink-0 border-t border-[#2d2820] bg-[#16130f] p-4 sm:px-6">
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="https://www.wanjiadongli.com/games/33839?tab=2&channelCode=5A9MY5P1QB5S"

@@ -103,6 +103,16 @@ body {
 }
 
 /* ===== Modal scroll affordance ===== */
+.promotion-dialog {
+  max-height: calc(100vh - 2rem);
+}
+
+@supports (height: 100dvh) {
+  .promotion-dialog {
+    max-height: calc(100dvh - 2rem);
+  }
+}
+
 .modal-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--color-accent-amber) var(--color-surface);
