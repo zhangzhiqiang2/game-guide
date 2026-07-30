@@ -55,7 +55,7 @@ export default function ModPromotion() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="mod-promotion-title"
-            className="relative z-10 w-full max-w-lg bg-[#1a1712] border border-[#3d3428] rounded-2xl shadow-2xl shadow-black/50 p-8 animate-fade-in-up"
+            className="relative z-10 w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto bg-[#1a1712] border border-[#3d3428] rounded-2xl shadow-2xl shadow-black/50 p-6 sm:p-8 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 关闭按钮 */}
