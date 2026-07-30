@@ -97,6 +97,31 @@ body {
   color: #f5f0e8;
 }
 
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-amber);
+  outline-offset: 3px;
+}
+
+/* ===== Modal scroll affordance ===== */
+.modal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-amber) var(--color-surface);
+}
+
+.modal-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-accent-amber);
+  border: 2px solid var(--color-surface);
+  border-radius: 999px;
+}
+
 /* ===== Article typography ===== */
 article h2 {
   font-family: var(--font-lilita-one), sans-serif;
@@ -194,4 +219,15 @@ article td {
   height: 60%;
   background: var(--color-accent);
   border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

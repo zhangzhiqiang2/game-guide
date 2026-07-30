@@ -76,7 +76,7 @@ export default async function GuidePage({
       <header className="relative border-b border-[#2d2820] bg-gradient-to-b from-[#13110d] to-[#0f0d0a]">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,_var(--tw-color)_0%,_transparent_70%)] opacity-[0.04]" style={{ "--tw-color": accent } as React.CSSProperties} />
         <div className="max-w-3xl mx-auto px-6 pt-16 pb-12 relative">
-          <nav className="text-xs text-[#6b6457] mb-6 flex items-center gap-2 animate-fade-in">
+          <nav className="text-xs text-[#8a8070] mb-6 flex items-center gap-2 animate-fade-in">
             <Link href="/" className="hover:text-[#e8983e] transition-colors">
               首页
             </Link>
@@ -90,10 +90,10 @@ export default async function GuidePage({
 
           <div className="flex items-center gap-3 mb-5 animate-fade-in-up">
             <CategoryBadge category={guide.category} label={guide.categoryLabel} />
-            <span className="text-xs text-[#6b6457]">
+            <span className="text-xs text-[#8a8070]">
               更新于 {guide.updatedAt ?? guide.publishedAt}
             </span>
-            <span className="text-xs text-[#6b6457]">· 全文 {guide.sections.length} 节</span>
+            <span className="text-xs text-[#8a8070]">· 全文 {guide.sections.length} 节</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-[#f5f0e8] tracking-tight animate-fade-in-up delay-100 font-display">

@@ -86,20 +86,20 @@ export default function RootLayout({
         <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#e8983e]/[0.03] blur-[120px] pointer-events-none z-0" />
 
         <header className="relative z-50 border-b border-[#2d2820] bg-[#13110d]/90 backdrop-blur-sm sticky top-0">
-          <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-3">
+          <div className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3">
             <Link href="/" className="flex items-center gap-2.5 group">
               <span className="text-2xl transition-transform group-hover:scale-110 group-hover:rotate-12 duration-300">
                 🍄
               </span>
               <span
-                className="text-lg tracking-wider text-[#e8983e] group-hover:text-[#f0b860] transition-colors"
+                className="text-base sm:text-lg tracking-wider text-[#e8983e] group-hover:text-[#f0b860] transition-colors"
                 style={{ fontFamily: lilitaOne.style.fontFamily }}
               >
                 窃贼地精攻略站
               </span>
             </Link>
-            <nav className="flex items-center gap-8 text-sm">
-              <Link href="/" className={navLinkClass}>
+            <nav className="flex items-center gap-4 sm:gap-8 text-sm">
+              <Link href="/" className={`${navLinkClass} hidden sm:inline`}>
                 首页
               </Link>
               <Link href="/#guides" className={navLinkClass}>
@@ -112,7 +112,6 @@ export default function RootLayout({
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5d8a4e]/20 border border-[#5d8a4e]/40 text-[#5d8a4e] text-xs rounded-full hover:bg-[#5d8a4e]/30 transition-all"
               >
                 Steam 正版入手 ↗
-                <span className="text-[10px]">&#8599;</span>
               </a>
             </nav>
           </div>
@@ -123,7 +122,7 @@ export default function RootLayout({
         <main className="flex-1 relative z-10">{children}</main>
 
         <footer className="relative z-10 border-t border-[#2d2820] bg-[#13110d] mt-24">
-          <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#6b6457]">
+          <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#8a8070]">
             <p>
               窃贼地精攻略站 — 为 Burglin&apos; Gnomes 中文玩家而生
             </p>

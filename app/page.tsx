@@ -78,20 +78,23 @@ export default function Home() {
       </section>
 
       <section className="border-b border-[#2d2820] bg-[#13110d]/50">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex gap-10 text-sm">
+        <div className="max-w-6xl mx-auto px-6 py-5 flex flex-wrap gap-x-8 gap-y-3 text-sm">
           {[
             { num: guides.length, label: "篇精品攻略", color: "#e8983e" },
             { num: 4, label: "大攻略分类", color: "#5d8a4e" },
             { num: "50万+", label: "首三周销量", color: "#c0392b" },
           ].map((stat) => (
-            <div key={stat.label} className="flex items-baseline gap-2">
+            <div
+              key={stat.label}
+              className="flex min-w-[7rem] items-baseline gap-2"
+            >
               <span
                 className="font-bold text-2xl font-display"
                 style={{ color: stat.color }}
               >
                 {stat.num}
               </span>
-              <span className="text-[#6b6457]">{stat.label}</span>
+              <span className="text-[#8a8070]">{stat.label}</span>
             </div>
           ))}
         </div>
