@@ -26,6 +26,11 @@ export async function generateMetadata({
       title: guide.title,
       description: guide.description,
       type: "article",
+      publishedTime: guide.publishedAt,
+      modifiedTime: guide.updatedAt ?? guide.publishedAt,
+    },
+    alternates: {
+      canonical: `/guide/${guide.slug}`,
     },
   };
 }
@@ -54,6 +59,7 @@ export default async function GuidePage({
     headline: guide.title,
     description: guide.description,
     datePublished: guide.publishedAt,
+    dateModified: guide.updatedAt ?? guide.publishedAt,
     author: { "@type": "Organization", name: "窃贼地精攻略站" },
     publisher: { "@type": "Organization", name: "窃贼地精攻略站" },
   };
@@ -62,7 +68,9 @@ export default async function GuidePage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <article>
       <header className="relative border-b border-[#2d2820] bg-gradient-to-b from-[#13110d] to-[#0f0d0a]">
@@ -82,7 +90,9 @@ export default async function GuidePage({
 
           <div className="flex items-center gap-3 mb-5 animate-fade-in-up">
             <CategoryBadge category={guide.category} label={guide.categoryLabel} />
-            <span className="text-xs text-[#6b6457]">{guide.publishedAt}</span>
+            <span className="text-xs text-[#6b6457]">
+              更新于 {guide.updatedAt ?? guide.publishedAt}
+            </span>
             <span className="text-xs text-[#6b6457]">· 全文 {guide.sections.length} 节</span>
           </div>
 
@@ -107,22 +117,26 @@ export default async function GuidePage({
           >
             <h2>{section.heading}</h2>
             {section.body.split("\n\n").map((paragraph, j) => {
-              if (paragraph.startsWith("Q: ")) {
+              const lines = paragraph.split("\n");
+              if (lines[0]?.startsWith("Q: ")) {
                 return (
-                  <p key={j}>
-                    <strong>{paragraph}</strong>
-                  </p>
-                );
-              }
-              if (paragraph.startsWith("A: ")) {
-                return (
-                  <p
-                    key={j}
-                    className="pl-5 border-l-2 border-[#3d3828]"
-                    style={{ color: "#b8a898" }}
-                  >
-                    {paragraph}
-                  </p>
+                  <div key={j} className="mb-5">
+                    {lines.map((line, lineIndex) =>
+                      line.startsWith("Q: ") ? (
+                        <p key={lineIndex} className="mb-1">
+                          <strong>{line}</strong>
+                        </p>
+                      ) : (
+                        <p
+                          key={lineIndex}
+                          className="pl-5 border-l-2 border-[#3d3828]"
+                          style={{ color: "#b8a898" }}
+                        >
+                          {line}
+                        </p>
+                      )
+                    )}
+                  </div>
                 );
               }
               return <p key={j}>{paragraph}</p>;

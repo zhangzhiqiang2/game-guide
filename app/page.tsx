@@ -47,8 +47,8 @@ export default function Home() {
           </h1>
 
           <p className="mt-8 text-base sm:text-lg text-[#8a8070] max-w-lg leading-relaxed animate-fade-in-up delay-200">
-            从安装汉化到进阶生存技巧，全网最全的窃贼地精中文攻略。
-            道具刷新、敌人应对、联机教程、进阶生存技巧——助你成为最强地精小队。
+            从第一局任务到家园升级，持续整理窃贼地精正式版中文攻略。
+            任务路线、敌人应对、联机排障、制作升级——助你的小队少走弯路。
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4 animate-fade-in-up delay-300">
@@ -82,7 +82,7 @@ export default function Home() {
           {[
             { num: guides.length, label: "篇精品攻略", color: "#e8983e" },
             { num: 4, label: "大攻略分类", color: "#5d8a4e" },
-            { num: "89万+", label: "Steam 愿望单", color: "#c0392b" },
+            { num: "50万+", label: "首三周销量", color: "#c0392b" },
           ].map((stat) => (
             <div key={stat.label} className="flex items-baseline gap-2">
               <span
@@ -157,7 +157,7 @@ export default function Home() {
               还没有游戏？Steam 已正式上线
             </p>
             <p className="mt-4 text-[#8a8070] max-w-md mx-auto leading-relaxed">
-              支持 1-6 人联机，不到 £10 即可入手。
+              支持单人及 1-6 人线上合作，正式版已自带简体中文。
               叫上朋友，今晚就开偷！
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -176,7 +176,7 @@ export default function Home() {
                 href="/guide/hanhua-jiaocheng"
                 className="inline-flex items-center gap-2 border-2 border-[#3d3428] hover:border-[#e8983e] text-[#e8983e] px-7 py-3.5 rounded-xl transition-all duration-300 font-semibold hover:-translate-y-0.5"
               >
-                汉化教程
+                中文设置指南
               </Link>
             </div>
           </div>
