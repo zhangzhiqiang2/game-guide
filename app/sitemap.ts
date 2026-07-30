@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1,
     },
+    {
+      url: `${baseUrl}/tools/recipes`,
+      lastModified: new Date("2026-07-30"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     ...guidePages,
   ];
 }

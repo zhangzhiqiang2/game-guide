@@ -105,6 +105,9 @@ export default function RootLayout({
               <Link href="/#guides" className={navLinkClass}>
                 攻略列表
               </Link>
+              <Link href="/tools/recipes" className={navLinkClass}>
+                配方查询
+              </Link>
               <a
                 href="https://store.steampowered.com/app/3844970/Burglin_Gnomes/"
                 target="_blank"
