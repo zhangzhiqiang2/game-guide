@@ -5,8 +5,12 @@ import Link from "next/link";
 
 export default function ModPromotion() {
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const onClose = useCallback(() => setOpen(false), []);
+  const onClose = useCallback(() => {
+    setOpen(false);
+    setCopied(false);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -26,7 +30,9 @@ export default function ModPromotion() {
     <>
       {/* 触发按钮 */}
       <button
+        type="button"
         onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
         className="group inline-flex items-center gap-2 border-2 border-[#e8983e]/40 bg-[#e8983e]/10 hover:bg-[#e8983e]/20 text-[#e8983e] px-7 py-3.5 rounded-xl transition-all duration-300 font-semibold hover:-translate-y-0.5"
       >
         🎮 游戏MOD
@@ -46,12 +52,17 @@ export default function ModPromotion() {
 
           {/* 弹窗主体 */}
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mod-promotion-title"
             className="relative z-10 w-full max-w-lg bg-[#1a1712] border border-[#3d3428] rounded-2xl shadow-2xl shadow-black/50 p-8 animate-fade-in-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 关闭按钮 */}
             <button
+              type="button"
               onClick={onClose}
+              aria-label="关闭 MOD 合作推广弹窗"
               className="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#3d3428] flex items-center justify-center text-[#8a8070] hover:text-[#f5f0e8] hover:border-[#e8983e]/40 transition-colors"
             >
               ✕
@@ -61,7 +72,10 @@ export default function ModPromotion() {
             <div className="flex items-center gap-3 mb-6">
               <span className="text-3xl">🎮</span>
               <div>
-                <h2 className="text-xl font-display text-[#f5f0e8]">
+                <h2
+                  id="mod-promotion-title"
+                  className="text-xl font-display text-[#f5f0e8]"
+                >
                   地精窃贼 MOD 安装
                 </h2>
                 <p className="text-xs text-[#8a8070] mt-0.5">
@@ -76,7 +90,9 @@ export default function ModPromotion() {
               <p className="text-lg font-semibold text-[#f5f0e8]">
                 3天MOD/加速器会员 + 2小时修改器会员
               </p>
-              <p className="text-xs text-[#8a8070] mt-1">完全免费，无需付费</p>
+              <p className="text-xs text-[#8a8070] mt-1">
+                口令福利免费，后续服务是否付费以合作方页面为准
+              </p>
             </div>
 
             {/* 领取步骤 */}
@@ -127,22 +143,26 @@ export default function ModPromotion() {
                 前往安装MOD ↗
               </a>
               <button
+                type="button"
                 onClick={() => {
                   navigator.clipboard.writeText("地精");
+                  setCopied(true);
                 }}
                 className="flex-1 border-2 border-[#3d3428] hover:border-[#e8983e]/40 text-[#e8983e] px-6 py-3 rounded-xl transition-all duration-300 font-semibold text-sm"
               >
-                📋 复制口令「地精」
+                {copied ? "✓ 已复制口令" : "📋 复制口令「地精」"}
               </button>
             </div>
 
             <p className="mt-4 text-xs text-[#6b6457] text-center">
-              安装遇到问题？看看我们的{" "}
+              这是推广合作链接，本站可能从付费订单中获得佣金，不影响你的价格。
+              <br />
+              中文显示有问题？查看{" "}
               <Link
                 href="/guide/hanhua-jiaocheng"
                 className="text-[#e8983e] hover:underline"
               >
-                MOD汉化教程
+                官方中文设置指南
               </Link>
             </p>
           </div>

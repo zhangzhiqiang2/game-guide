@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://qieizeidijing.com"),
   title: "窃贼地精攻略站 — 最全 Burglin' Gnomes 中文指南",
   description:
-    "Burglin' Gnomes（窃贼地精）中文玩家专属攻略站。新手入门、道具刷新位置、敌人图鉴、联机教程、进阶技巧。",
+    "Burglin' Gnomes（窃贼地精）正式版中文攻略站。新手入门、任务路线、敌人图鉴、联机教程、制作升级与进阶技巧。",
   keywords: [
     "窃贼地精",
     "Burglin Gnomes",
@@ -36,13 +36,22 @@ export const metadata: Metadata = {
     "中文",
     "新手教程",
     "联机",
-    "汉化",
+    "简体中文",
   ],
   openGraph: {
     title: "窃贼地精攻略站 — Burglin' Gnomes 中文指南",
-    description: "最全的窃贼地精中文攻略，从入门到精通。",
+    description: "面向正式版玩家的窃贼地精中文攻略，从入门到精通。",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "窃贼地精攻略站 — Burglin' Gnomes 中文指南",
+    description: "面向正式版玩家的窃贼地精中文攻略，从入门到精通。",
+    images: ["/og-image.png"],
+  },
+  alternates: {
+    canonical: "/",
   },
   verification: {
     google: 'XT7gg0POf27PwKvFGreeQAA9UW782DnN-mZV4vl-aek',
@@ -63,9 +72,9 @@ export default function RootLayout({
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-YBWPKD6NV2"
-          strategy="afterInteractive"
+          strategy="beforeInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
