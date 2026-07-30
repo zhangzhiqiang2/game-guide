@@ -95,6 +95,28 @@ export default function ModPromotion() {
               </p>
             </div>
 
+            {/* 推广入口 */}
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              <a
+                href="https://www.wanjiadongli.com/games/33839?tab=2&channelCode=5A9MY5P1QB5S"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 text-center bg-[#e8983e] hover:bg-[#f0a850] text-black font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:-translate-y-0.5"
+              >
+                前往安装MOD ↗
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText("地精");
+                  setCopied(true);
+                }}
+                className="flex-1 border-2 border-[#3d3428] hover:border-[#e8983e]/40 text-[#e8983e] px-6 py-3 rounded-xl transition-all duration-300 font-semibold text-sm"
+              >
+                {copied ? "✓ 已复制口令" : "📋 复制口令「地精」"}
+              </button>
+            </div>
+
             {/* 领取步骤 */}
             <div className="space-y-3 mb-6">
               <h3 className="text-sm font-semibold text-[#f5f0e8]">
@@ -130,28 +152,6 @@ export default function ModPromotion() {
                   </span>
                 </div>
               </div>
-            </div>
-
-            {/* 按钮组 */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href="https://www.wanjiadongli.com/games/33839?tab=2&channelCode=5A9MY5P1QB5S"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 text-center bg-[#e8983e] hover:bg-[#f0a850] text-black font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:-translate-y-0.5"
-              >
-                前往安装MOD ↗
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText("地精");
-                  setCopied(true);
-                }}
-                className="flex-1 border-2 border-[#3d3428] hover:border-[#e8983e]/40 text-[#e8983e] px-6 py-3 rounded-xl transition-all duration-300 font-semibold text-sm"
-              >
-                {copied ? "✓ 已复制口令" : "📋 复制口令「地精」"}
-              </button>
             </div>
 
             <p className="mt-4 text-xs text-[#6b6457] text-center">
